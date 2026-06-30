@@ -1,0 +1,477 @@
+<div id="ch-tab-knowledgeBase">
+    <!-- Sub Navigation -->
+    <div class="st-chatu8-sub-nav">
+        <a href="#" class="st-chatu8-sub-nav-link active" data-sub-tab="ch-sub-tab-kb-entries">Knowledge Base Management</a>
+        <a href="#" class="st-chatu8-sub-nav-link" data-sub-tab="ch-sub-tab-kb-persona">Persona Management</a>
+        <a href="#" class="st-chatu8-sub-nav-link" data-sub-tab="ch-sub-tab-kb-user">User Management</a>
+    </div>
+
+    <!-- ===== Knowledge Base Management Sub Tab (New: World Book Selection UI) ===== -->
+    <div id="ch-sub-tab-kb-entries" class="st-chatu8-sub-tab-content" style="display: block;">
+
+        <!-- Global Switch -->
+        <div class="st-chatu8-settings-section">
+            <h4>Knowledge Base</h4>
+            <div class="st-chatu8-field">
+                <label for="ch-kb2-enabled">Enable Knowledge Base</label>
+                <div class="st-chatu8-toggle">
+                    <input id="ch-kb2-enabled" type="checkbox" />
+                    <span class="st-chatu8-slider"></span>
+                </div>
+            </div>
+            <div class="st-chatu8-field">
+                <label for="ch-kb2-trigger-depth">Trigger Depth</label>
+                <input type="number" id="ch-kb2-trigger-depth" class="st-chatu8-text-input"
+                    min="0" max="20" step="1" style="width:80px;" value="1" />
+            </div>
+            <div class="st-chatu8-field">
+                <label for="ch-kb2-skip-constant">Skip Constant</label>
+                <div class="st-chatu8-toggle">
+                    <input id="ch-kb2-skip-constant" type="checkbox" checked />
+                    <span class="st-chatu8-slider"></span>
+                </div>
+            </div>
+            <p class="st-chatu8-hint">
+                Trigger Depth 0: Only the last user message is used for keyword triggering.<br>
+                Depth 1: The last user message + the previous AI response (2 messages in total) are used for triggering, and so on.<br>
+                The higher the depth, the more world book entries are triggered, but the processing time also increases slightly.<br>
+                After enabling: The content of the matched world book entries will be automatically injected into the AI prompt.<br>
+                This setting is completely independent of the "Send Data" checkbox.<br>
+                <b>Skip Constant</b>: When enabled, the knowledge base will only fetch entries that are "Force Enable" or "Keyword Triggered", ignoring purely constant entries (unless a constant entry also matches a trigger keyword).
+            </p>
+        </div>
+
+
+        <!-- World Book + Entry Dual Column Selection (Send Data Style, Independent ID Prefix ch-kb2-) -->
+        <div class="st-chatu8-settings-section" id="ch-kb2-selector-section">
+
+            <div class="st-chatu8-send-data-layout">
+                <!-- Left Column: World Book List -->
+                <div class="st-chatu8-send-data-left">
+                    <div class="st-chatu8-list-header">
+                        <h3>📚 World Book</h3>
+                        <div class="st-chatu8-field">
+                            <input type="text" id="ch-kb2-world-search" class="st-chatu8-text-input"
+                                placeholder="Search World Book..." />
+                        </div>
+                        <div class="st-chatu8-batch-buttons">
+                            <button id="ch-kb2-refresh-worlds" class="st-chatu8-batch-button">
+                                <i class="fa fa-refresh"></i> Refresh World Book
+                            </button>
+                            <button id="ch-kb2-test-trigger" class="st-chatu8-batch-button">
+                                <i class="fa fa-flask"></i> Test Trigger
+                            </button>
+                        </div>
+                    </div>
+                    <div id="ch-kb2-world-list" class="st-chatu8-send-data-list">
+                        <div style="padding:10px; color:#888;">Click the refresh button to load the World Book list.</div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Entry List -->
+                <div class="st-chatu8-send-data-right">
+                    <div class="st-chatu8-list-header">
+                        <h3>📝 Entry Switch</h3>
+                        <div class="st-chatu8-field">
+                            <input type="text" id="ch-kb2-entry-search" class="st-chatu8-text-input"
+                                placeholder="Search Entries..." />
+                        </div>
+                        <!-- Batch Operation Buttons -->
+                        <div class="st-chatu8-batch-buttons">
+                            <button id="ch-kb2-select-all" class="st-chatu8-batch-button">Select All</button>
+                            <button id="ch-kb2-deselect-all" class="st-chatu8-batch-button">Deselect All</button>
+                        </div>
+                    </div>
+                    <div id="ch-kb2-entry-list" class="st-chatu8-send-data-list">
+                        <div style="padding:10px; color:#888;">Please select a World Book on the left first.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== User Management Subtab ===== -->
+    <div id="ch-sub-tab-kb-user" class="st-chatu8-sub-tab-content" style="display: none;">
+
+        <!-- Preset Management Bar -->
+        <div class="st-chatu8-settings-section">
+            <h4>User Presets</h4>
+            <div class="st-chatu8-field">
+                <label for="ch-user-preset-id">Current Preset</label>
+                <div class="st-chatu8-profile-controls">
+                    <select id="ch-user-preset-id" class="st-chatu8-select"></select>
+                    <button class="st-chatu8-icon-btn" id="ch-user-new" title="New"><i class="fa-solid fa-plus"></i></button>
+                    <button class="st-chatu8-icon-btn" id="ch-user-rename" title="Rename"><i class="fa-solid fa-pen"></i></button>
+                    <button class="st-chatu8-icon-btn" id="ch-user-save" title="Save"><i class="fa-solid fa-save"></i></button>
+                    <button class="st-chatu8-icon-btn" id="ch-user-save-as" title="Save As"><i class="fa-solid fa-file-export"></i></button>
+                    <button class="st-chatu8-icon-btn" id="ch-user-export" title="Export"><i class="fa-solid fa-upload"></i></button>
+                    <button class="st-chatu8-icon-btn" id="ch-user-export-all" title="Export All"><i class="fa-solid fa-cloud-upload-alt"></i></button>
+                    <button class="st-chatu8-icon-btn" id="ch-user-import" title="Import"><i class="fa-solid fa-download"></i></button>
+                    <button class="st-chatu8-icon-btn danger" id="ch-user-delete" title="Delete"><i class="fa-solid fa-trash"></i></button>
+                </div>
+            </div>
+            <input type="file" id="ch-user-import-file" accept=".json" style="display: none;" />
+        </div>
+
+        <!-- Global Control Area -->
+        <div class="st-chatu8-settings-section">
+            <h4>User Persona Control</h4>
+            <div class="st-chatu8-field">
+                <label for="ch-user-enabled">Enable User Persona Injection</label>
+                <div class="st-chatu8-toggle">
+                    <input id="ch-user-enabled" type="checkbox" />
+                    <span class="st-chatu8-slider"></span>
+                </div>
+            </div>
+            <p class="st-chatu8-hint">
+                User persona content will be directly injected into the system prompt, always visible to the AI.<br>
+                Note: User persona shares the preset pool with character persona and can be injected using the template variable <code>{{userpersona}}</code>.
+            </p>
+        </div>
+
+        <!-- Avatar Upload Area -->
+        <div class="st-chatu8-settings-section">
+            <h4>Avatar Setup</h4>
+            <div class="st-chatu8-avatar-upload-area">
+                <div class="st-chatu8-avatar-preview" id="ch-user-avatar-preview">
+                    <img id="ch-user-avatar-img" src="" alt="Avatar Preview" />
+                    <div class="st-chatu8-avatar-placeholder">
+                        <i class="fa-solid fa-user"></i>
+                        <span>Click to upload avatar</span>
+                    </div>
+                </div>
+                <div class="st-chatu8-avatar-controls">
+                    <button class="st-chatu8-btn st-chatu8-btn-small" id="ch-user-avatar-upload-btn">
+                        <i class="fa-solid fa-upload"></i> Upload Avatar
+                    </button>
+                    <button class="st-chatu8-btn st-chatu8-btn-small danger" id="ch-user-avatar-remove-btn" style="display: none;">
+                        <i class="fa-solid fa-trash"></i> Remove Avatar
+                    </button>
+                    <input type="file" id="ch-user-avatar-input" accept="image/*" style="display: none;" />
+                </div>
+                <p class="st-chatu8-hint">
+                    Recommended size: 256x256 or larger square images, supports JPG, PNG, WebP formats
+                </p>
+            </div>
+        </div>
+
+        <!-- Basic Information Area -->
+        <div class="st-chatu8-settings-section">
+            <h4>Basic Information</h4>
+            <div class="st-chatu8-persona-row">
+                <div class="st-chatu8-field-col st-chatu8-persona-half">
+                    <label for="ch-user-name">Character Name</label>
+                    <input type="text" id="ch-user-name" class="st-chatu8-text-input" placeholder="User's Name" />
+                </div>
+                <div class="st-chatu8-field-col st-chatu8-persona-half">
+                    <label for="ch-user-age">Age</label>
+                    <input type="text" id="ch-user-age" class="st-chatu8-text-input" placeholder="e.g., 18, Unknown" />
+                </div>
+            </div>
+            <div class="st-chatu8-persona-row">
+                <div class="st-chatu8-field-col st-chatu8-persona-half">
+                    <label for="ch-user-gender">Gender</label>
+                    <input type="text" id="ch-user-gender" class="st-chatu8-text-input" placeholder="e.g., Female, Male, Other" />
+                </div>
+                <div class="st-chatu8-field-col st-chatu8-persona-half">
+                    <label for="ch-user-race">Race/Species</label>
+                    <input type="text" id="ch-user-race" class="st-chatu8-text-input" placeholder="e.g., Human, Elf, Catgirl" />
+                </div>
+            </div>
+        </div>
+
+        <!-- Personality and Background Area -->
+        <div class="st-chatu8-settings-section">
+            <h4>Personality and Background</h4>
+            <div class="st-chatu8-field-col">
+                <label for="ch-user-personality">Personality</label>
+                <textarea id="ch-user-personality" class="st-chatu8-textarea" rows="3" placeholder="Description of the character's personality traits..."></textarea>
+            </div>
+            <div class="st-chatu8-field-col">
+                <label for="ch-user-background">Background</label>
+                <textarea id="ch-user-background" class="st-chatu8-textarea" rows="3" placeholder="Description of the character's background and history..."></textarea>
+            </div>
+        </div>
+
+        <!-- Appearance Area -->
+        <div class="st-chatu8-settings-section">
+            <h4>Appearance</h4>
+            <div class="st-chatu8-field-col">
+                <label for="ch-user-bodyType">Body Type</label>
+                <textarea id="ch-user-bodyType" class="st-chatu8-textarea" rows="2" placeholder="Description of height, build, etc..."></textarea>
+            </div>
+            <div class="st-chatu8-field-col">
+                <label for="ch-user-appearance">Physical Features</label>
+                <textarea id="ch-user-appearance" class="st-chatu8-textarea" rows="2" placeholder="Description of hair color, eye color, skin tone, etc..."></textarea>
+            </div>
+        </div>
+
+        <!-- Other Information Area -->
+        <div class="st-chatu8-settings-section">
+            <h4>Other Information</h4>
+            <div class="st-chatu8-field-col">
+                <label for="ch-user-hobbies">Hobbies</label>
+                <textarea id="ch-user-hobbies" class="st-chatu8-textarea" rows="2" placeholder="Description of the character's hobbies..."></textarea>
+            </div>
+            <div class="st-chatu8-field-col">
+                <label for="ch-user-abilities">Special Abilities</label>
+                <textarea id="ch-user-abilities" class="st-chatu8-textarea" rows="2" placeholder="Description of the character's special abilities/skills..."></textarea>
+            </div>
+            <div class="st-chatu8-field-col">
+                <label for="ch-user-speechStyle">Speech Style</label>
+                <textarea id="ch-user-speechStyle" class="st-chatu8-textarea" rows="2" placeholder="Description of the character's speech habits, catchphrases..."></textarea>
+            </div>
+            <div class="st-chatu8-field-col">
+                <label for="ch-user-relationships">Relationships</label>
+                <textarea id="ch-user-relationships" class="st-chatu8-textarea" rows="2" placeholder="Description of the character's relationships with other characters..."></textarea>
+            </div>
+            <div class="st-chatu8-field-col">
+                <label for="ch-user-notes">Additional Notes</label>
+                <textarea id="ch-user-notes" class="st-chatu8-textarea" rows="2" placeholder="Other custom supplementary information..."></textarea>
+            </div>
+        </div>
+
+        <!-- Isekai Cognition Area (Optional) -->
+        <div class="st-chatu8-settings-section">
+            <h4>🌀 Isekai Cognition <span class="st-chatu8-hint" style="font-weight:normal;font-size:12px;">(Optional)</span></h4>
+            <p class="st-chatu8-hint">
+                User's isekai cognition settings. Leave blank if not needed.
+            </p>
+            <div class="st-chatu8-field-col">
+                <label for="ch-user-isekai_origin">Isekai Origin</label>
+                <textarea id="ch-user-isekai_origin" class="st-chatu8-textarea" rows="2" placeholder="Which world/story/era did the user come from..."></textarea>
+            </div>
+            <div class="st-chatu8-field-col">
+                <label for="ch-user-isekai_method">Isekai Method</label>
+                <textarea id="ch-user-isekai_method" class="st-chatu8-textarea" rows="2" placeholder="How did the user travel? Summoning, dimensional rift, magical teleportation..."></textarea>
+            </div>
+            <div class="st-chatu8-field-col">
+                <label for="ch-user-isekai_reaction">Isekai Reaction</label>
+                <textarea id="ch-user-isekai_reaction" class="st-chatu8-textarea" rows="3" placeholder="User's feelings and reactions upon discovering themselves in the new world..."></textarea>
+            </div>
+            <div class="st-chatu8-field-col">
+                <label for="ch-user-isekai_goal">Isekai Goals</label>
+                <textarea id="ch-user-isekai_goal" class="st-chatu8-textarea" rows="2" placeholder="During the isekai period, what does the user want to achieve besides interacting with characters..."></textarea>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ===== 人设管理子标签页（新增） ===== -->
+    <div id="ch-sub-tab-kb-persona" class="st-chatu8-sub-tab-content" style="display: none;">
+
+        <!-- Persona Management Section -->
+        <div class="st-chatu8-settings-section">
+            <h4>Persona Presets</h4>
+            <div class="st-chatu8-field">
+                <label for="ch-persona-preset-id">Current Preset</label>
+                <div class="st-chatu8-profile-controls">
+                    <select id="ch-persona-preset-id" class="st-chatu8-select"></select>
+                    <button class="st-chatu8-icon-btn" id="ch-persona-new" title="New"><i class="fa-solid fa-plus"></i></button>
+                    <button class="st-chatu8-icon-btn" id="ch-persona-rename" title="Rename"><i class="fa-solid fa-pen"></i></button>
+                    <button class="st-chatu8-icon-btn" id="ch-persona-save" title="Save"><i class="fa-solid fa-save"></i></button>
+                    <button class="st-chatu8-icon-btn" id="ch-persona-save-as" title="Save As"><i class="fa-solid fa-file-export"></i></button>
+                    <button class="st-chatu8-icon-btn" id="ch-persona-export" title="Export"><i class="fa-solid fa-upload"></i></button>
+                    <button class="st-chatu8-icon-btn" id="ch-persona-export-all" title="Export All"><i class="fa-solid fa-cloud-upload-alt"></i></button>
+                    <button class="st-chatu8-icon-btn" id="ch-persona-import" title="Import"><i class="fa-solid fa-download"></i></button>
+                    <button class="st-chatu8-icon-btn danger" id="ch-persona-delete" title="Delete"><i class="fa-solid fa-trash"></i></button>
+                </div>
+            </div>
+            <input type="file" id="ch-persona-import-file" accept=".json" style="display: none;" />
+        </div>
+
+        <!-- Persona Generation Section -->
+        <div class="ch-persona-gen-section">
+            <div class="ch-persona-gen-header">
+                <span class="ch-section-title">✨ AI Persona Generation</span>
+            </div>
+            <div class="ch-persona-gen-controls">
+                <!-- Generation Type Selector -->
+                <div class="ch-persona-gen-type-selector">
+                    <label>Generation Type:</label>
+                    <select id="ch-persona-gen-type" class="st-chatu8-select">
+                        <option value="character">Character Persona (with Isekai Setting)</option>
+                        <option value="user">User Persona (without Isekai Setting)</option>
+                    </select>
+                </div>
+                <!-- Generation Demand -->
+                <div class="ch-persona-gen-demand">
+                    <label>Generation Demand (Optional)</label>
+                    <textarea id="ch-persona-gen-demand" 
+                              class="ch-textarea" 
+                              placeholder="Describe the characteristics of the persona you want to generate. Leave blank to generate based on the current character card..."
+                              rows="3"></textarea>
+                </div>
+                <!-- Reference Image Upload -->
+                <div class="ch-persona-gen-upload">
+                    <div class="ch-persona-gen-upload-header">
+                        <label>📎 Reference Image (Optional)</label>
+                        <button type="button" id="ch-persona-gen-upload-btn" class="ch-btn-small">
+                            <i class="fa-solid fa-plus"></i> Add Image
+                        </button>
+                        <input type="file" id="ch-persona-gen-upload-input" accept="image/*" style="display: none;" />
+                    </div>
+                    <div id="ch-persona-gen-preview" class="ch-persona-gen-preview-container">
+                        <div class="ch-persona-gen-empty-hint">Click the button above to add a reference image. AI will use the image to assist in generating the persona.</div>
+                    </div>
+                </div>
+                <!-- Generate Button -->
+                <div class="ch-persona-gen-actions">
+                    <button id="ch-persona-gen-btn" class="ch-btn ch-btn-primary">
+                        <span class="ch-btn-icon">🎭</span>
+                        <span class="ch-btn-text">Generate Persona</span>
+                    </button>
+                    <span id="ch-persona-gen-status" class="ch-status-text"></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Global Control Section -->
+        <div class="st-chatu8-settings-section">
+            <h4>Persona Control</h4>
+            <div class="st-chatu8-field">
+                <label for="ch-persona-enabled">Enable Persona Injection</label>
+                <div class="st-chatu8-toggle">
+                    <input id="ch-persona-enabled" type="checkbox" />
+                    <span class="st-chatu8-slider"></span>
+                </div>
+            </div>
+            <p class="st-chatu8-hint">
+                Persona content will be directly injected into the system prompt, always visible to the AI.
+            </p>
+        </div>
+
+        <!-- Avatar Upload Section -->
+        <div class="st-chatu8-settings-section">
+            <h4>Avatar Setup</h4>
+            <div class="st-chatu8-avatar-upload-area">
+                <div class="st-chatu8-avatar-preview" id="ch-persona-avatar-preview">
+                    <img id="ch-persona-avatar-img" src="" alt="Avatar Preview" />
+                    <div class="st-chatu8-avatar-placeholder">
+                        <i class="fa-solid fa-user"></i>
+                        <span>Click to upload avatar</span>
+                    </div>
+                </div>
+                <div class="st-chatu8-avatar-controls">
+                    <button class="st-chatu8-btn st-chatu8-btn-small" id="ch-persona-avatar-upload-btn">
+                        <i class="fa-solid fa-upload"></i> Upload Avatar
+                    </button>
+                    <button class="st-chatu8-btn st-chatu8-btn-small danger" id="ch-persona-avatar-remove-btn" style="display: none;">
+                        <i class="fa-solid fa-trash"></i> Remove Avatar
+                    </button>
+                    <input type="file" id="ch-persona-avatar-input" accept="image/*" style="display: none;" />
+                </div>
+                <p class="st-chatu8-hint">
+                    Recommended size: 256x256 or larger square image, supports JPG, PNG, WebP formats
+                </p>
+            </div>
+        </div>
+
+        <!-- Basic Information Section -->
+        <div class="st-chatu8-settings-section">
+            <h4>Basic Information</h4>
+            <div class="st-chatu8-persona-row">
+                <div class="st-chatu8-field-col st-chatu8-persona-half">
+                    <label for="ch-persona-name">Character Name</label>
+                    <input type="text" id="ch-persona-name" class="st-chatu8-text-input" placeholder="Character's name" />
+                </div>
+                <div class="st-chatu8-field-col st-chatu8-persona-half">
+                    <label for="ch-persona-age">Age</label>
+                    <input type="text" id="ch-persona-age" class="st-chatu8-text-input" placeholder="e.g., 18, Unknown" />
+                </div>
+            </div>
+            <div class="st-chatu8-persona-row">
+                <div class="st-chatu8-field-col st-chatu8-persona-half">
+                    <label for="ch-persona-gender">Gender</label>
+                    <input type="text" id="ch-persona-gender" class="st-chatu8-text-input" placeholder="e.g., Female, Male, Other" />
+                </div>
+                <div class="st-chatu8-field-col st-chatu8-persona-half">
+                    <label for="ch-persona-race">Race/Species</label>
+                    <input type="text" id="ch-persona-race" class="st-chatu8-text-input" placeholder="e.g., Human, Elf, Catgirl" />
+                </div>
+            </div>
+        </div>
+
+        <!-- Personality and Background Section -->
+        <div class="st-chatu8-settings-section">
+            <h4>Personality and Background</h4>
+            <div class="st-chatu8-field-col">
+                <label for="ch-persona-personality">Personality</label>
+                <textarea id="ch-persona-personality" class="st-chatu8-textarea" rows="3" placeholder="Describe the character's personality traits..."></textarea>
+            </div>
+            <div class="st-chatu8-field-col">
+                <label for="ch-persona-background">Background</label>
+                <textarea id="ch-persona-background" class="st-chatu8-textarea" rows="3" placeholder="Describe the character's story background, origin, etc..."></textarea>
+            </div>
+        </div>
+
+        <!-- Appearance Section -->
+        <div class="st-chatu8-settings-section">
+            <h4>Appearance</h4>
+            <div class="st-chatu8-field-col">
+                <label for="ch-persona-bodyType">Body Type</label>
+                <textarea id="ch-persona-bodyType" class="st-chatu8-textarea" rows="2" placeholder="Describe the character's height, build, etc..."></textarea>
+            </div>
+            <div class="st-chatu8-field-col">
+                <label for="ch-persona-appearance">Appearance</label>
+                <textarea id="ch-persona-appearance" class="st-chatu8-textarea" rows="2" placeholder="Describe the character's hair color, eye color, skin tone, and other appearance details..."></textarea>
+            </div>
+        </div>
+
+        <!-- Other Information Section -->
+        <div class="st-chatu8-settings-section">
+            <h4>Other Information</h4>
+            <div class="st-chatu8-field-col">
+                <label for="ch-persona-hobbies">Hobbies</label>
+                <textarea id="ch-persona-hobbies" class="st-chatu8-textarea" rows="2" placeholder="Describe the character's hobbies..."></textarea>
+            </div>
+            <div class="st-chatu8-field-col">
+                <label for="ch-persona-abilities">Abilities</label>
+                <textarea id="ch-persona-abilities" class="st-chatu8-textarea" rows="2" placeholder="Describe the character's special abilities/skills..."></textarea>
+            </div>
+            <div class="st-chatu8-field-col">
+                <label for="ch-persona-speechStyle">Speech Style</label>
+                <textarea id="ch-persona-speechStyle" class="st-chatu8-textarea" rows="2" placeholder="Describe the character's speech habits, catchphrases, etc..."></textarea>
+            </div>
+            <div class="st-chatu8-field-col">
+                <label for="ch-persona-relationships">Relationships</label>
+                <textarea id="ch-persona-relationships" class="st-chatu8-textarea" rows="2" placeholder="Describe the character's relationships with other characters..."></textarea>
+            </div>
+        </div>
+
+        <!-- Isekai Cognition Section (Optional) -->
+        <div class="st-chatu8-settings-section">
+            <h4>🌀 Isekai Cognition <span class="st-chatu8-hint" style="font-weight:normal;font-size:12px;">(Optional)</span></h4>
+            <p class="st-chatu8-hint">
+                The character will come to the user's tavern through "dimensional travel" and accompany the user for 100 days.<br>
+                The following fields define the character's cognition of the isekai. Leave blank to not use the isekai setting.
+            </p>
+            <div class="st-chatu8-field-col">
+                <label for="ch-persona-isekai_origin">Isekai Origin</label>
+                <textarea id="ch-persona-isekai_origin" class="st-chatu8-textarea" rows="2" placeholder="Which world/story/era does the character come from..."></textarea>
+            </div>
+            <div class="st-chatu8-field-col">
+                <label for="ch-persona-isekai_method">Isekai Method</label>
+                <textarea id="ch-persona-isekai_method" class="st-chatu8-textarea" rows="2" placeholder="How did the character travel to this world? Summoning, dimensional rift, magical teleportation..."></textarea>
+            </div>
+            <div class="st-chatu8-field-col">
+                <label for="ch-persona-isekai_reaction">Isekai Reaction</label>
+                <textarea id="ch-persona-isekai_reaction" class="st-chatu8-textarea" rows="3" placeholder="How does the character feel and react upon discovering themselves in the computer world/tavern..."></textarea>
+            </div>
+            <div class="st-chatu8-field-col">
+                <label for="ch-persona-isekai_goal">Isekai Goal</label>
+                <textarea id="ch-persona-isekai_goal" class="st-chatu8-textarea" rows="2" placeholder="During the 100-day stay, what else does the character want to do besides accompanying the user..."></textarea>
+            </div>
+        </div>
+
+        <!-- Additional Information Section -->
+        <div class="st-chatu8-settings-section">
+            <h4>Additional Information</h4>
+            <div class="st-chatu8-field-col">
+                <label for="ch-persona-notes">Additional Notes</label>
+                <textarea id="ch-persona-notes" class="st-chatu8-textarea" rows="2" placeholder="Other custom supplementary information..."></textarea>
+            </div>
+        </div>
+
+    </div>
+</div>

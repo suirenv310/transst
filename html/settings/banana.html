@@ -1,0 +1,221 @@
+<div id="st-chatu8-tab-banana" class="st-chatu8-settings-banana">
+    <!-- 1. Basic Settings -->
+    <div class="st-chatu8-settings-section">
+        <h3>Basic Settings</h3>
+        <div class="st-chatu8-field-col">
+            <label for="st-chatu8-banana-api-url">API URL</label>
+            <input type="text" id="st-chatu8-banana-api-url" class="st-chatu8-text-input" placeholder="http://localhost:7860">
+        </div>
+        <div class="st-chatu8-field-col">
+            <label for="st-chatu8-banana-api-key">API Key</label>
+            <div style="position: relative; display: flex; align-items: center;">
+                <input type="password" id="st-chatu8-banana-api-key" class="st-chatu8-text-input" placeholder="Enter your API Key here" style="padding-right: 2.2em;">
+                <button type="button" id="st-chatu8-banana-api-key-toggle" title="Show/Hide API Key" style="position: absolute; right: 0.4em; background: none; border: none; cursor: pointer; color: inherit; opacity: 0.6; padding: 0; font-size: 1em; line-height: 1;">
+                    <i class="fa-solid fa-eye"></i>
+                </button>
+            </div>
+        </div>
+        <div class="st-chatu8-field">
+            <label for="st-chatu8-banana-model-select">Image Model</label>
+            <div class="st-chatu8-profile-controls">
+                <select id="st-chatu8-banana-model-select" class="st-chatu8-select"></select>
+                <button class="st-chatu8-icon-btn" id="st-chatu8-banana-fetch-models" title="Fetch model list (fills image/edit/video dropdowns)"><i class="fa-solid fa-rotate"></i></button>
+            </div>
+        </div>
+        <div class="st-chatu8-grid-2">
+            <div class="st-chatu8-field">
+                <label for="st-chatu8-banana-edit-model-select">Edit Model</label>
+                <div class="st-chatu8-profile-controls">
+                    <select id="st-chatu8-banana-edit-model-select" class="st-chatu8-select"></select>
+                </div>
+            </div>
+            <div class="st-chatu8-field">
+                <label for="st-chatu8-banana-video-model-select">Video Model</label>
+                <div class="st-chatu8-profile-controls">
+                    <select id="st-chatu8-banana-video-model-select" class="st-chatu8-select"></select>
+                </div>
+            </div>
+        </div>
+        <div class="st-chatu8-field">
+            <label for="st-chatu8-banana-aspect-ratio">Aspect Ratio</label>
+            <select id="st-chatu8-banana-aspect-ratio" class="st-chatu8-select">
+                <option value="1:1">1:1</option>
+                <option value="9:16">9:16</option>
+                <option value="16:9">16:9</option>
+                <option value="4:3">4:3</option>
+                <option value="3:4">3:4</option>
+            </select>
+        </div>
+        <div class="st-chatu8-field">
+            <label for="st-chatu8-banana-use-grok-format">Grok Native Format</label>
+            <label class="st-chatu8-toggle" for="st-chatu8-banana-use-grok-format" title="Enable to use Grok's /v1/images/generations endpoint. Only sends { model, prompt, n, response_format }, ignoring conversation presets/reference images, and does not support edit or video modes.">
+                <input id="st-chatu8-banana-use-grok-format" type="checkbox"/>
+                <span class="st-chatu8-slider"></span>
+            </label>
+        </div>
+        <div class="st-chatu8-banana-replace-help">
+            <details>
+                <summary><i class="fa-solid fa-circle-info"></i> Grok Native Format Explanation</summary>
+                <div class="st-chatu8-help-content">
+                    <ul>
+                        <li>Applicable to models like <code>grok-imagine-*</code> that generate images through the <code>/v1/images/generations</code> endpoint.</li>
+                        <li>When enabled, it <strong>ignores conversation presets and reference images</strong>, only sending <code>{ model, prompt, n, response_format }</code>.</li>
+                        <li><strong>Does not support edit or video modes</strong> (these still use the multimodal chat/completions path).</li>
+                        <li>Grok currently outputs a fixed resolution, <strong>aspect ratio settings have no effect</strong>.</li>
+                    </ul>
+                </div>
+            </details>
+        </div>
+        <div class="st-chatu8-grid-2">
+            <div class="st-chatu8-field">
+                <label for="st-chatu8-banana-edit-preset">Edit Preset</label>
+                <select id="st-chatu8-banana-edit-preset" class="st-chatu8-select"></select>
+            </div>
+            <div class="st-chatu8-field">
+                <label for="st-chatu8-banana-video-preset">Video Preset</label>
+                <select id="st-chatu8-banana-video-preset" class="st-chatu8-select"></select>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. Banana Exclusive Replacement Rules -->
+    <div class="st-chatu8-settings-section">
+        <h3>Prompt Replacement Rules</h3>
+        <p class="st-chatu8-help-text">Banana/Grok exclusive replacement rules, independent of other image generation backends. Format: <code>trigger=mode|replacement</code></p>
+        <div class="st-chatu8-field">
+            <label for="st-chatu8-banana-prompt-replace-id">Replacement Rule Preset</label>
+            <div class="st-chatu8-profile-controls">
+                <select id="st-chatu8-banana-prompt-replace-id" class="st-chatu8-select"></select>
+                <button class="st-chatu8-icon-btn" id="st-chatu8-banana-prompt-replace-new" title="New"><i class="fa-solid fa-plus"></i></button>
+                <button class="st-chatu8-icon-btn" id="st-chatu8-banana-prompt-replace-rename" title="Rename"><i class="fa-solid fa-pen"></i></button>
+                <button class="st-chatu8-icon-btn" id="st-chatu8-banana-prompt-replace-save" title="Save"><i class="fa-solid fa-save"></i></button>
+                <button class="st-chatu8-icon-btn" id="st-chatu8-banana-prompt-replace-save-as" title="Save As"><i class="fa-solid fa-file-export"></i></button>
+                <button class="st-chatu8-icon-btn" id="st-chatu8-banana-prompt-replace-import" title="Import"><i class="fa-solid fa-download"></i></button>
+                <button class="st-chatu8-icon-btn" id="st-chatu8-banana-prompt-replace-export" title="Export Current"><i class="fa-solid fa-upload"></i></button>
+                <button class="st-chatu8-icon-btn danger" id="st-chatu8-banana-prompt-replace-delete" title="Delete"><i class="fa-solid fa-trash"></i></button>
+            </div>
+        </div>
+        <div class="st-chatu8-field-col">
+            <label for="st-chatu8-banana-prompt-replace-text">Replacement Rule Content <span class="st-chatu8-unsaved-warning" style="display:none; color: #ff9800; font-size: 12px;"><i class="fa-solid fa-circle-exclamation"></i> Unsaved</span></label>
+            <textarea id="st-chatu8-banana-prompt-replace-text" class="st-chatu8-textarea" rows="6" placeholder="Trigger1=PrefixBefore|Insert1&#10;Trigger2=PrefixAfter|Insert2&#10;Trigger3=Replace|Replacement3&#10;Trigger4=SuffixBefore|Insert4&#10;Trigger5=SuffixAfter|Insert5&#10;Trigger6=LastPosition|Insert6"></textarea>
+        </div>
+        <div class="st-chatu8-banana-replace-help">
+            <details>
+                <summary><i class="fa-solid fa-circle-info"></i> Replacement Mode Explanation</summary>
+                <div class="st-chatu8-help-content">
+                    <ul>
+                        <li><strong>Prefix Before</strong> - Insert content at the very beginning of the prompt</li>
+                        <li><strong>Prefix After</strong> - Insert content after the fixed prefix</li>
+                        <li><strong>Replace</strong> - Directly replace the trigger word (leave empty to delete)</li>
+                        <li><strong>Replace by Role</strong> - Replace in role-based mode</li>
+                        <li><strong>Suffix Before</strong> - Insert content before the fixed suffix</li>
+                        <li><strong>Suffix After</strong> - Insert content after the fixed suffix</li>
+                        <li><strong>Last Position</strong> - Insert content at the very end of the prompt</li>
+                    </ul>
+                </div>
+            </details>
+        </div>
+    </div>
+
+    <!-- 2. Multi-turn Conversation -->
+    <div id="st-chatu8-banana-multimodal-section" class="st-chatu8-settings-section">
+        <h3>Multi-turn Conversation (Gemini)</h3>
+        <div class="st-chatu8-field-col">
+            <label for="st-chatu8-banana-fixed-prompt">Fixed Positive Prompt</label>
+            <textarea id="st-chatu8-banana-fixed-prompt" class="st-chatu8-textarea" rows="2"></textarea>
+        </div>
+        <div class="st-chatu8-field-col">
+            <label for="st-chatu8-banana-postfix-prompt">Postfix Fixed Positive Prompt</label>
+            <textarea id="st-chatu8-banana-postfix-prompt" class="st-chatu8-textarea" rows="2"></textarea>
+        </div>
+        <div class="st-chatu8-field">
+            <label for="st-chatu8-banana-conversation-preset-id">Conversation Preset</label>
+            <div class="st-chatu8-profile-controls">
+                <select id="st-chatu8-banana-conversation-preset-id" class="st-chatu8-select"></select>
+                <button class="st-chatu8-icon-btn" id="st-chatu8-banana-conversation-new" title="New"><i class="fa-solid fa-plus"></i></button>
+                <button class="st-chatu8-icon-btn" id="st-chatu8-banana-conversation-rename" title="Rename"><i class="fa-solid fa-pen"></i></button>
+                <button class="st-chatu8-icon-btn" id="st-chatu8-banana-conversation-save" title="Save"><i class="fa-solid fa-save"></i></button>
+                <button class="st-chatu8-icon-btn" id="st-chatu8-banana-conversation-save-as" title="Save As"><i class="fa-solid fa-file-export"></i></button>
+                <button class="st-chatu8-icon-btn" id="st-chatu8-banana-conversation-import" title="Import"><i class="fa-solid fa-download"></i></button>
+                <button class="st-chatu8-icon-btn" id="st-chatu8-banana-conversation-export" title="Export"><i class="fa-solid fa-upload"></i></button>
+                <button class="st-chatu8-icon-btn danger" id="st-chatu8-banana-conversation-delete" title="Delete"><i class="fa-solid fa-trash"></i></button>
+            </div>
+        </div>
+        
+        <div class="st-chatu8-banana-conversation-group">
+            <h4>Round 1</h4>
+            <div class="st-chatu8-banana-conversation-turn">
+                <div class="st-chatu8-banana-turn-user">
+                    <h5>User</h5>
+                    <textarea id="st-chatu8-banana-user-text-1" class="st-chatu8-textarea" rows="3" placeholder="User Text..."></textarea>
+                    <div class="st-chatu8-image-preview-container small" id="st-chatu8-banana-user-image-container-1">
+                        <img id="st-chatu8-banana-user-image-1" src="" style="display:none;">
+                        <div class="st-chatu8-image-placeholder"><i class="fa-solid fa-image"></i></div>
+                        <button class="st-chatu8-icon-btn danger top-right" id="st-chatu8-banana-user-image-remove-1" style="display:none;"><i class="fa-solid fa-xmark"></i></button>
+                        <input type="file" id="st-chatu8-banana-user-image-input-1" accept="image/*" style="display:none;">
+                    </div>
+                </div>
+                <div class="st-chatu8-banana-turn-model">
+                    <h5>Model</h5>
+                    <textarea id="st-chatu8-banana-model-text-1" class="st-chatu8-textarea" rows="3" placeholder="Model Text..."></textarea>
+                    <div class="st-chatu8-image-preview-container small" id="st-chatu8-banana-model-image-container-1">
+                        <img id="st-chatu8-banana-model-image-1" src="" style="display:none;">
+                        <div class="st-chatu8-image-placeholder"><i class="fa-solid fa-image"></i></div>
+                        <button class="st-chatu8-icon-btn danger top-right" id="st-chatu8-banana-model-image-remove-1" style="display:none;"><i class="fa-solid fa-xmark"></i></button>
+                        <input type="file" id="st-chatu8-banana-model-image-input-1" accept="image/*" style="display:none;">
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="st-chatu8-banana-conversation-group">
+            <h4>Round 2</h4>
+            <div class="st-chatu8-banana-conversation-turn">
+                <div class="st-chatu8-banana-turn-user">
+                    <h5>User</h5>
+                    <textarea id="st-chatu8-banana-user-text-2" class="st-chatu8-textarea" rows="3" placeholder="User Text..."></textarea>
+                    <div class="st-chatu8-image-preview-container small" id="st-chatu8-banana-user-image-container-2">
+                        <img id="st-chatu8-banana-user-image-2" src="" style="display:none;">
+                        <div class="st-chatu8-image-placeholder"><i class="fa-solid fa-image"></i></div>
+                        <button class="st-chatu8-icon-btn danger top-right" id="st-chatu8-banana-user-image-remove-2" style="display:none;"><i class="fa-solid fa-xmark"></i></button>
+                        <input type="file" id="st-chatu8-banana-user-image-input-2" accept="image/*" style="display:none;">
+                    </div>
+                </div>
+                <div class="st-chatu8-banana-turn-model">
+                    <h5>Model</h5>
+                    <textarea id="st-chatu8-banana-model-text-2" class="st-chatu8-textarea" rows="3" placeholder="Model Text..."></textarea>
+                    <div class="st-chatu8-image-preview-container small" id="st-chatu8-banana-model-image-container-2">
+                        <img id="st-chatu8-banana-model-image-2" src="" style="display:none;">
+                        <div class="st-chatu8-image-placeholder"><i class="fa-solid fa-image"></i></div>
+                        <button class="st-chatu8-icon-btn danger top-right" id="st-chatu8-banana-model-image-remove-2" style="display:none;"><i class="fa-solid fa-xmark"></i></button>
+                        <input type="file" id="st-chatu8-banana-model-image-input-2" accept="image/*" style="display:none;">
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="st-chatu8-banana-conversation-group">
+            <h4>Round 3</h4>
+            <div class="st-chatu8-banana-conversation-turn">
+                <div class="st-chatu8-banana-turn-user">
+                    <h5>User</h5>
+                    <textarea id="st-chatu8-banana-user-text-3" class="st-chatu8-textarea" rows="3" placeholder="User Text..."></textarea>
+                    <div class="st-chatu8-image-preview-container small" id="st-chatu8-banana-user-image-container-3">
+                        <img id="st-chatu8-banana-user-image-3" src="" style="display:none;">
+                        <div class="st-chatu8-image-placeholder"><i class="fa-solid fa-image"></i></div>
+                        <button class="st-chatu8-icon-btn danger top-right" id="st-chatu8-banana-user-image-remove-3" style="display:none;"><i class="fa-solid fa-xmark"></i></button>
+                        <input type="file" id="st-chatu8-banana-user-image-input-3" accept="image/*" style="display:none;">
+                    </div>
+                </div>
+                <div class="st-chatu8-banana-turn-model">
+                    <h5>Model</h5>
+                    <textarea id="st-chatu8-banana-model-text-3" class="st-chatu8-textarea" rows="3" placeholder="Model Text..."></textarea>
+                    <div class="st-chatu8-image-preview-container small" id="st-chatu8-banana-model-image-container-3">
+                        <img id="st-chatu8-banana-model-image-3" src="" style="display:none;">
+                        <div class="st-chatu8-image-placeholder"><i class="fa-solid fa-image"></i></div>
+                        <button class="st-chatu8-icon-btn danger top-right" id="st-chatu8-banana-model-image-remove-3" style="display:none;"><i class="fa-solid fa-xmark"></i></button>
+                        <input type="file" id="st-chatu8-banana-model-image-input-3" accept="image/*" style="display:none;">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

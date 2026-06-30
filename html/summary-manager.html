@@ -1,0 +1,44 @@
+<div id="st-chatu8-summary-manager" class="st-chatu8-summary-manager" style="display:none;">
+    <!-- Top toolbar -->
+    <div class="summary-toolbar">
+        <div class="summary-toolbar-left">
+            <span class="summary-title"><i class="fa-solid fa-layer-group"></i> Chat summary</span>
+        </div>
+        <div class="summary-toolbar-actions">
+            <button id="summary-toggle-multiselect" class="summary-btn summary-btn--outline" title="Enable multi-select mode">
+                <i class="fa-solid fa-check-double"></i> Multiply choice
+            </button>
+            <button id="summary-generate-selected-btn" class="summary-btn summary-btn--primary" disabled title="Generate summary for selected items">
+                <i class="fa-solid fa-compress-alt"></i> Generate Summary
+            </button>
+            <button id="summary-enable-selected-btn" class="summary-btn summary-btn--success" disabled title="Enable selected summaries">
+                <i class="fa-solid fa-check"></i> Enable
+            </button>
+            <button id="summary-disable-selected-btn" class="summary-btn summary-btn--warning" disabled title="Disable selected summaries">
+                <i class="fa-solid fa-times"></i> Disable
+            </button>
+        </div>
+        <button id="summary-close-btn" class="summary-btn summary-btn--icon" title="Close">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+    </div>
+
+    <!-- Status bar -->
+    <div id="summary-status-bar" class="summary-status-bar" style="display:none;"></div>
+
+    <!-- Main body: horizontal scroll container -->
+    <div class="summary-body">
+        <div class="summary-columns" id="summary-columns">
+            <!-- SVG line layer (absolute positioning, scrolls with columns) -->
+            <svg class="summary-svg-lines" id="summary-svg-lines" xmlns="http://www.w3.org/2000/svg"></svg>
+            <!-- JS dynamically creates columns by hierarchy -->
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="summary-footer">
+        <span id="summary-enabled-hint" class="summary-enabled-hint"></span>
+        <span id="summary-total-tokens" class="summary-total-tokens"></span>
+        <span class="summary-footer-tip">Tip: Enabled summaries will replace the corresponding round's conversation history sent to the AI (always keep the last 15 rounds)</span>
+    </div>
+</div>

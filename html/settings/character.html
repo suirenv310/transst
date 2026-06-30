@@ -1,0 +1,640 @@
+<div id="ch-tab-character">
+    <!-- Subnavigation -->
+    <div class="st-chatu8-sub-nav">
+        <a href="#" class="st-chatu8-sub-nav-link active" data-sub-tab="ch-sub-tab-character-settings">Character Settings</a>
+        <a href="#" class="st-chatu8-sub-nav-link" data-sub-tab="ch-sub-tab-outfit-settings">Outfit Management</a>
+        <a href="#" class="st-chatu8-sub-nav-link" data-sub-tab="ch-sub-tab-character-enable">Character Enable Management</a>
+        <a href="#" class="st-chatu8-sub-nav-link" data-sub-tab="ch-sub-tab-outfit-enable">Enable Common Outfit List</a>
+        <a href="#" class="st-chatu8-sub-nav-link" data-sub-tab="ch-sub-tab-character-common">Enable Common Character List</a>
+        <a href="#" class="st-chatu8-sub-nav-link" data-sub-tab="ch-sub-tab-banana-character">Banana Character Management</a>
+    </div>
+
+    <!-- Character Settings Subpage -->
+    <div id="ch-sub-tab-character-settings" class="st-chatu8-sub-tab-content" style="display: block;">
+        <!-- Preset Management -->
+        <div class="st-chatu8-settings-section">
+            <h3>Character Presets</h3>
+            <div class="st-chatu8-field">
+                <label for="character_preset_id">Current Preset</label>
+                <div class="st-chatu8-profile-controls">
+                    <select id="character_preset_id" class="st-chatu8-select"></select>
+                    <button class="st-chatu8-icon-btn" id="character_visual_select" title="Visual Select"><i class="fa-solid fa-grip"></i></button>
+                    <button class="st-chatu8-icon-btn" id="character_new" title="New"><i class="fa-solid fa-plus"></i></button>
+                    <button class="st-chatu8-icon-btn" id="character_update" title="Save"><i class="fa-solid fa-save"></i></button>
+                    <button class="st-chatu8-icon-btn" id="character_save_as" title="Save As"><i class="fa-solid fa-file-export"></i></button>
+                    <button class="st-chatu8-icon-btn" id="character_rename" title="Rename"><i class="fa-solid fa-pen"></i></button>
+                    <button class="st-chatu8-icon-btn" id="character_export" title="Export"><i class="fa-solid fa-upload"></i></button>
+                    <button class="st-chatu8-icon-btn" id="character_export_all" title="Export All"><i class="fa-solid fa-cloud-upload-alt"></i></button>
+                    <button class="st-chatu8-icon-btn" id="character_import" title="Import"><i class="fa-solid fa-download"></i></button>
+                    <button class="st-chatu8-icon-btn danger" id="character_delete" title="Delete"><i class="fa-solid fa-trash"></i></button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Character Photo Section -->
+        <div class="st-chatu8-settings-section">
+            <h3>Character Photos</h3>
+            <div class="st-chatu8-field-col" style="display: flex; flex-direction: column; align-items: center;">
+                <div class="st-chatu8-character-photo-container" id="char_photo_container" style="display: flex; justify-content: center;">
+                    <img id="char_photo_preview" src="" style="display: none; max-width: 100%; max-height: 300px; border-radius: 8px; object-fit: contain;">
+                    <div class="st-chatu8-image-placeholder" id="char_photo_placeholder" style="width: 200px; height: 200px; display: flex; align-items: center; justify-content: center; background: var(--SmartThemeBlurTintColor); border-radius: 8px;">
+                        <i class="fa-solid fa-image" style="font-size: 48px; opacity: 0.5;"></i>
+                    </div>
+                </div>
+                <input type="file" id="char_photo_upload_input" accept="image/*" style="display: none;">
+                <button class="st-chatu8-btn" id="char_photo_upload" style="margin-top: 10px;">
+                    <i class="fa-solid fa-upload"></i> Upload Photo
+                </button>
+                <div class="st-chatu8-field" style="margin-top: 10px; display: flex; align-items: center; gap: 10px;">
+                    <label for="char_send_photo" class="st-chatu8-checkbox-label" style="margin: 0; display: flex; align-items: center; gap: 8px; cursor: pointer;">
+                        <input type="checkbox" id="char_send_photo" class="st-chatu8-checkbox">
+                        <span>Send Photo</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="st-chatu8-field-col" style="margin-top: 10px;">
+                <label for="char_photo_prompt">Prompt</label>
+                <textarea id="char_photo_prompt" class="st-chatu8-textarea" rows="3" placeholder="Enter prompt for generating character image..."></textarea>
+                <div id="char_photo_prompt-results" class="ch-autocomplete-results"></div>
+            </div>
+            <div class="st-chatu8-field" style="margin-top: 10px; display: flex; gap: 10px; flex-wrap: wrap;">
+                <button class="st-chatu8-btn" id="char_photo_generate" style="flex: 1; min-width: 120px;">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i> Generate Image
+                </button>
+                <button class="st-chatu8-btn" id="char_photo_generate_prompt" style="flex: 1; min-width: 120px;">
+                    <i class="fa-solid fa-lightbulb"></i> Generate Image Prompt
+                </button>
+                <button class="st-chatu8-btn" id="char_photo_modify_character_prompt" style="flex: 1; min-width: 120px;">
+                    <i class="fa-solid fa-pen-to-square"></i> Modify Character Prompt
+                </button>
+                <button class="st-chatu8-btn" id="char_photo_character_data" style="flex: 1; min-width: 120px;">
+                    <i class="fa-solid fa-database"></i> Character Data
+                </button>
+                <button class="st-chatu8-btn" id="char_photo_prompt_translate" style="flex: 1; min-width: 120px;">
+                    <i class="fa-solid fa-language"></i> Translate
+                </button>
+            </div>
+        </div>
+
+        <!-- Character Parameters Section -->
+        <div class="st-chatu8-settings-section">
+            <h3>Character Detailed Parameters</h3>
+            <div class="st-chatu8-field-col">
+                <label for="char_nameCN">Character Name (Chinese)</label>
+                <input type="text" id="char_nameCN" class="st-chatu8-text-input" />
+            </div>
+            <div class="st-chatu8-field-col">
+                <label for="char_nameEN">Character Name (English)</label>
+                <input type="text" id="char_nameEN" class="st-chatu8-text-input" />
+            </div>
+
+            <!-- Full Body Combination Token Statistics -->
+            <div class="st-chatu8-settings-section" style="background: var(--SmartThemeBlurTintColor); padding: 10px; border-radius: 8px; margin-top: 10px; margin-bottom: 10px;">
+                <label style="font-weight: bold; margin-bottom: 5px; display: block;">Full Body Combination Token Statistics (Character Traits + Facial Features + Upper Body + Lower Body)</label>
+                <div id="char_combo_token_stats" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; font-size: 0.85em; opacity: 0.9;">
+                    <div id="token_combo_front_sfw">Front SFW Full Body: 0</div>
+                    <div id="token_combo_front_nsfw">Front NSFW Full Body: 0</div>
+                    <div id="token_combo_back_sfw">Back SFW Full Body: 0</div>
+                    <div id="token_combo_back_nsfw">Back NSFW Full Body: 0</div>
+                </div>
+            </div>
+            <div class="st-chatu8-field-col">
+                <label for="char_characterTraits">Character Traits</label>
+                <textarea id="char_characterTraits" class="st-chatu8-textarea" rows="3"></textarea>
+                <div id="char_characterTraits_tokens" class="st-chatu8-token-display">Current Usage: 0 | Total Usage: 0</div>
+                <div id="char_characterTraits-results" class="ch-autocomplete-results"></div>
+            </div>
+            <div class="st-chatu8-field-col">
+                <label for="char_facialFeatures">Facial Features</label>
+                <textarea id="char_facialFeatures" class="st-chatu8-textarea" rows="3"></textarea>
+                <div id="char_facialFeatures_tokens" class="st-chatu8-token-display">Current Usage: 0 | Total Usage: 0</div>
+                <div id="char_facialFeatures-results" class="ch-autocomplete-results"></div>
+            </div>
+            <div class="st-chatu8-field-col">
+                <label for="char_facialFeaturesBack">Facial Features Back</label>
+                <textarea id="char_facialFeaturesBack" class="st-chatu8-textarea" rows="3"></textarea>
+                <div id="char_facialFeaturesBack_tokens" class="st-chatu8-token-display">Current Usage: 0 | Total Usage: 0</div>
+                <div id="char_facialFeaturesBack-results" class="ch-autocomplete-results"></div>
+            </div>
+            <div class="st-chatu8-field-col">
+                <label for="char_upperBodySFW">Upper Body SFW</label>
+                <textarea id="char_upperBodySFW" class="st-chatu8-textarea" rows="3"></textarea>
+                <div id="char_upperBodySFW_tokens" class="st-chatu8-token-display">Current Usage: 0 | Total Usage: 0</div>
+                <div id="char_upperBodySFW-results" class="ch-autocomplete-results"></div>
+            </div>
+            <div class="st-chatu8-field-col">
+                <label for="char_upperBodySFWBack">Upper Body SFW Back</label>
+                <textarea id="char_upperBodySFWBack" class="st-chatu8-textarea" rows="3"></textarea>
+                <div id="char_upperBodySFWBack_tokens" class="st-chatu8-token-display">Current Usage: 0 | Total Usage: 0</div>
+                <div id="char_upperBodySFWBack-results" class="ch-autocomplete-results"></div>
+            </div>
+            <div class="st-chatu8-field-col">
+                <label for="char_fullBodySFW">Lower Body SFW</label>
+                <textarea id="char_fullBodySFW" class="st-chatu8-textarea" rows="3"></textarea>
+                <div id="char_fullBodySFW_tokens" class="st-chatu8-token-display">Current Usage: 0 | Total Usage: 0</div>
+                <div id="char_fullBodySFW-results" class="ch-autocomplete-results"></div>
+            </div>
+            <div class="st-chatu8-field-col">
+                <label for="char_fullBodySFWBack">Lower Body SFW Back</label>
+                <textarea id="char_fullBodySFWBack" class="st-chatu8-textarea" rows="3"></textarea>
+                <div id="char_fullBodySFWBack_tokens" class="st-chatu8-token-display">Current Usage: 0 | Total Usage: 0</div>
+                <div id="char_fullBodySFWBack-results" class="ch-autocomplete-results"></div>
+            </div>
+            <div class="st-chatu8-field-col">
+                <label for="char_upperBodyNSFW">Upper Body NSFW</label>
+                <textarea id="char_upperBodyNSFW" class="st-chatu8-textarea" rows="3"></textarea>
+                <div id="char_upperBodyNSFW_tokens" class="st-chatu8-token-display">Current Usage: 0 | Total Usage: 0</div>
+                <div id="char_upperBodyNSFW-results" class="ch-autocomplete-results"></div>
+            </div>
+            <div class="st-chatu8-field-col">
+                <label for="char_upperBodyNSFWBack">Upper Body NSFW Back</label>
+                <textarea id="char_upperBodyNSFWBack" class="st-chatu8-textarea" rows="3"></textarea>
+                <div id="char_upperBodyNSFWBack_tokens" class="st-chatu8-token-display">Current Usage: 0 | Total Usage: 0</div>
+                <div id="char_upperBodyNSFWBack-results" class="ch-autocomplete-results"></div>
+            </div>
+            <div class="st-chatu8-field-col">
+                <label for="char_fullBodyNSFW">Lower Body NSFW</label>
+                <textarea id="char_fullBodyNSFW" class="st-chatu8-textarea" rows="3"></textarea>
+                <div id="char_fullBodyNSFW_tokens" class="st-chatu8-token-display">Current Usage: 0 | Total Usage: 0</div>
+                <div id="char_fullBodyNSFW-results" class="ch-autocomplete-results"></div>
+            </div>
+            <div class="st-chatu8-field-col">
+                <label for="char_fullBodyNSFWBack">Lower Body NSFW Back</label>
+                <textarea id="char_fullBodyNSFWBack" class="st-chatu8-textarea" rows="3"></textarea>
+                <div id="char_fullBodyNSFWBack_tokens" class="st-chatu8-token-display">Current Usage: 0 | Total Usage: 0</div>
+                <div id="char_fullBodyNSFWBack-results" class="ch-autocomplete-results"></div>
+            </div>
+            <div class="st-chatu8-field-col">
+                <label for="char_negative">Negative</label>
+                <textarea id="char_negative" class="st-chatu8-textarea" rows="3" placeholder="Negative prompts..."></textarea>
+                <div id="char_negative_tokens" class="st-chatu8-token-display">Current Usage: 0 | Total Usage: 0</div>
+                <div id="char_negative-results" class="ch-autocomplete-results"></div>
+                <span class="st-chatu8-unsaved-warning" style="display: none;">Unsaved</span>
+            </div>
+            
+            <div class="st-chatu8-field" style="margin-top: 10px; display: flex; gap: 10px;">
+                <button class="st-chatu8-btn" id="char_translate" style="flex: 1;">
+                    <i class="fa-solid fa-language"></i> Translate
+                </button>
+                <button class="st-chatu8-btn" id="char_clear_details" style="flex: 1;">
+                    <i class="fa-solid fa-trash-can"></i> Clear Details
+                </button>
+            </div>
+            
+            <!-- Outfit List Management -->
+            <div class="st-chatu8-field-col">
+                <label for="char_outfit_list">Outfit List (one outfit per line)</label>
+                <textarea id="char_outfit_list" class="st-chatu8-textarea" rows="5" placeholder="Enter outfit names, one per line"></textarea>
+            </div>
+            
+            <div class="st-chatu8-field" style="margin-top: 10px;">
+                <button class="st-chatu8-btn" id="char_outfit_check" style="width: 100%;">
+                    <i class="fa-solid fa-check-circle"></i> Check Outfit Existence
+                </button>
+            </div>
+
+            <div class="st-chatu8-field" style="margin-top: 15px;">
+                <label for="char_outfit_selector">Select from Outfit Presets</label>
+                <div style="display: flex; gap: 10px; align-items: center; min-width: 0; overflow: hidden; flex-wrap: wrap;">
+                    <select id="char_outfit_selector" class="st-chatu8-select" style="flex: 1; min-width: 0; max-width: 300px;"></select>
+                    <button class="st-chatu8-icon-btn" id="char_outfit_refresh" title="Refresh List">
+                        <i class="fa-solid fa-refresh"></i>
+                    </button>
+                    <button class="st-chatu8-btn" id="char_outfit_add">
+                        <i class="fa-solid fa-plus"></i> Add
+                    </button>
+                </div>
+            </div>
+
+            <div id="char_outfit_check_result" class="st-chatu8-field-col" style="margin-top: 15px; display: none;">
+                <label>Check Result</label>
+                <div id="char_outfit_check_content" style="padding: 10px; background: var(--SmartThemeBlurTintColor); border-radius: 5px; max-height: 200px; overflow-y: auto;"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Outfit Management Subpage -->
+    <div id="ch-sub-tab-outfit-settings" class="st-chatu8-sub-tab-content" style="display: none;">
+        <!-- Preset Management -->
+        <div class="st-chatu8-settings-section">
+            <h3>Outfit Presets</h3>
+            <div class="st-chatu8-field">
+                <label for="outfit_preset_id">Current Preset</label>
+                <div class="st-chatu8-profile-controls">
+                    <select id="outfit_preset_id" class="st-chatu8-select"></select>
+                    <button class="st-chatu8-icon-btn" id="outfit_visual_select" title="Visual Select"><i class="fa-solid fa-grip"></i></button>
+                    <button class="st-chatu8-icon-btn" id="outfit_new" title="New"><i class="fa-solid fa-plus"></i></button>
+                    <button class="st-chatu8-icon-btn" id="outfit_update" title="Save"><i class="fa-solid fa-save"></i></button>
+                    <button class="st-chatu8-icon-btn" id="outfit_save_as" title="Save As"><i class="fa-solid fa-file-export"></i></button>
+                    <button class="st-chatu8-icon-btn" id="outfit_rename" title="Rename"><i class="fa-solid fa-pen"></i></button>
+                    <button class="st-chatu8-icon-btn" id="outfit_export" title="Export"><i class="fa-solid fa-upload"></i></button>
+                    <button class="st-chatu8-icon-btn" id="outfit_export_all" title="Export All"><i class="fa-solid fa-cloud-upload-alt"></i></button>
+                    <button class="st-chatu8-icon-btn" id="outfit_import" title="Import"><i class="fa-solid fa-download"></i></button>
+                    <button class="st-chatu8-icon-btn danger" id="outfit_delete" title="Delete"><i class="fa-solid fa-trash"></i></button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Outfit Photo Section -->
+        <div class="st-chatu8-settings-section">
+            <h3>Outfit Photos</h3>
+            <div class="st-chatu8-field-col" style="display: flex; flex-direction: column; align-items: center;">
+                <div class="st-chatu8-character-photo-container" id="outfit_photo_container" style="display: flex; justify-content: center;">
+                    <img id="outfit_photo_preview" src="" style="display: none; max-width: 100%; max-height: 300px; border-radius: 8px; object-fit: contain;">
+                    <div class="st-chatu8-image-placeholder" id="outfit_photo_placeholder" style="width: 200px; height: 200px; display: flex; align-items: center; justify-content: center; background: var(--SmartThemeBlurTintColor); border-radius: 8px;">
+                        <i class="fa-solid fa-shirt" style="font-size: 48px; opacity: 0.5;"></i>
+                    </div>
+                </div>
+                <input type="file" id="outfit_photo_upload_input" accept="image/*" style="display: none;">
+                <button class="st-chatu8-btn" id="outfit_photo_upload" style="margin-top: 10px;">
+                    <i class="fa-solid fa-upload"></i> Upload Photo
+                </button>
+                <div class="st-chatu8-field" style="margin-top: 10px; display: flex; align-items: center; gap: 10px;">
+                    <label for="outfit_send_photo" class="st-chatu8-checkbox-label" style="margin: 0; display: flex; align-items: center; gap: 8px; cursor: pointer;">
+                        <input type="checkbox" id="outfit_send_photo" class="st-chatu8-checkbox">
+                        <span>Send Photo</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="st-chatu8-field-col" style="margin-top: 10px;">
+                <label for="outfit_photo_prompt">Prompt</label>
+                <textarea id="outfit_photo_prompt" class="st-chatu8-textarea" rows="3" placeholder="Enter prompt for generating outfit photo..."></textarea>
+                <div id="outfit_photo_prompt-results" class="ch-autocomplete-results"></div>
+            </div>
+            <div class="st-chatu8-field" style="margin-top: 10px; display: flex; gap: 10px; flex-wrap: wrap;">
+                <button class="st-chatu8-btn" id="outfit_photo_generate" style="flex: 1; min-width: 120px;">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i> Generate Image
+                </button>
+                <button class="st-chatu8-btn" id="outfit_photo_generate_prompt" style="flex: 1; min-width: 120px;">
+                    <i class="fa-solid fa-lightbulb"></i> Generate Image Prompt
+                </button>
+                <button class="st-chatu8-btn" id="outfit_photo_modify_prompt" style="flex: 1; min-width: 120px;">
+                    <i class="fa-solid fa-pen-to-square"></i> Modify Outfit Prompt
+                </button>
+                <button class="st-chatu8-btn" id="outfit_photo_prompt_translate" style="flex: 1; min-width: 120px;">
+                    <i class="fa-solid fa-language"></i> Translate
+                </button>
+            </div>
+        </div>
+
+        <!-- Outfit Parameters Section -->
+        <div class="st-chatu8-settings-section">
+            <h3>Outfit Details</h3>
+
+            <div class="st-chatu8-field-col">
+                <label for="outfit_nameCN">Outfit Name (Chinese)</label>
+                <input type="text" id="outfit_nameCN" class="st-chatu8-text-input" />
+            </div>
+            <div class="st-chatu8-field-col">
+                <label for="outfit_nameEN">Outfit Name (English)</label>
+                <input type="text" id="outfit_nameEN" class="st-chatu8-text-input" />
+            </div>
+
+            <!-- Outfit Full Body Combination Token Statistics -->
+            <div class="st-chatu8-settings-section" style="background: var(--SmartThemeBlurTintColor); padding: 10px; border-radius: 8px; margin-top: 10px; margin-bottom: 10px;">
+                <label style="font-weight: bold; margin-bottom: 5px; display: block;">Outfit Full Body Combination Token Statistics (Upper Body + Lower Body)</label>
+                <div id="outfit_combo_token_stats" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; font-size: 0.85em; opacity: 0.9;">
+                    <div id="token_combo_outfit_front">Front Full Body: 0</div>
+                    <div id="token_combo_outfit_back">Back Full Body: 0</div>
+                </div>
+            </div>
+            <div class="st-chatu8-field-col">
+                <label for="outfit_upperBody">Upper Body</label>
+                <textarea id="outfit_upperBody" class="st-chatu8-textarea" rows="4"></textarea>
+                <div id="outfit_upperBody_tokens" class="st-chatu8-token-display">Current Usage: 0 | Total Usage: 0</div>
+                <div id="outfit_upperBody-results" class="ch-autocomplete-results"></div>
+            </div>
+            <div class="st-chatu8-field-col">
+                <label for="outfit_upperBodyBack">Upper Body Back</label>
+                <textarea id="outfit_upperBodyBack" class="st-chatu8-textarea" rows="4"></textarea>
+                <div id="outfit_upperBodyBack_tokens" class="st-chatu8-token-display">Current Usage: 0 | Total Usage: 0</div>
+                <div id="outfit_upperBodyBack-results" class="ch-autocomplete-results"></div>
+            </div>
+            <div class="st-chatu8-field-col">
+                <label for="outfit_fullBody">Lower Body</label>
+                <textarea id="outfit_fullBody" class="st-chatu8-textarea" rows="4"></textarea>
+                <div id="outfit_fullBody_tokens" class="st-chatu8-token-display">Current Usage: 0 | Total Usage: 0</div>
+                <div id="outfit_fullBody-results" class="ch-autocomplete-results"></div>
+            </div>
+            <div class="st-chatu8-field-col">
+                <label for="outfit_fullBodyBack">Lower Body Back</label>
+                <textarea id="outfit_fullBodyBack" class="st-chatu8-textarea" rows="4"></textarea>
+                <div id="outfit_fullBodyBack_tokens" class="st-chatu8-token-display">Current Usage: 0 | Total Usage: 0</div>
+                <div id="outfit_fullBodyBack-results" class="ch-autocomplete-results"></div>
+            </div>
+            
+            <div class="st-chatu8-field" style="margin-top: 10px; display: flex; gap: 10px;">
+                <button class="st-chatu8-btn" id="outfit_translate" style="flex: 1;">
+                    <i class="fa-solid fa-language"></i> Translate
+                </button>
+                <button class="st-chatu8-btn" id="outfit_clear_details" style="flex: 1;">
+                    <i class="fa-solid fa-trash-can"></i> Clear Details
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Character Enable Management Subpage -->
+    <div id="ch-sub-tab-character-enable" class="st-chatu8-sub-tab-content" style="display: none;">
+        <!-- Preset Management -->
+        <div class="st-chatu8-settings-section">
+            <h3>Character Enable Presets</h3>
+            <div class="st-chatu8-field">
+                <label for="character_enable_preset_id">Current Preset</label>
+                <div class="st-chatu8-profile-controls">
+                    <select id="character_enable_preset_id" class="st-chatu8-select"></select>
+                    <button class="st-chatu8-icon-btn" id="character_enable_new" title="New"><i class="fa-solid fa-plus"></i></button>
+                    <button class="st-chatu8-icon-btn" id="character_enable_update" title="Save"><i class="fa-solid fa-save"></i></button>
+                    <button class="st-chatu8-icon-btn" id="character_enable_save_as" title="Save As"><i class="fa-solid fa-file-export"></i></button>
+                    <button class="st-chatu8-icon-btn" id="character_enable_rename" title="Rename"><i class="fa-solid fa-pen"></i></button>
+                    <button class="st-chatu8-icon-btn" id="character_enable_export" title="Export"><i class="fa-solid fa-upload"></i></button>
+                    <button class="st-chatu8-icon-btn" id="character_enable_export_all" title="Export All"><i class="fa-solid fa-cloud-upload-alt"></i></button>
+                    <button class="st-chatu8-icon-btn" id="character_enable_import" title="Import"><i class="fa-solid fa-download"></i></button>
+                    <button class="st-chatu8-icon-btn danger" id="character_enable_delete" title="Delete"><i class="fa-solid fa-trash"></i></button>
+                </div>
+            </div>
+            <div class="st-chatu8-field-col" style="margin-top: 10px;">
+                <label for="character_enable_bind_card">Bind Character Card Name (Automatically apply this preset when switching characters)</label>
+                <div style="display: flex; gap: 10px;">
+                    <input type="text" id="character_enable_bind_card" class="st-chatu8-text-input" placeholder="Enter the bound character card name (conet.name2)" style="flex: 1;" />
+                    <button class="st-chatu8-btn" id="character_enable_bind_current_btn" title="Get Current Chat Character Name">
+                        <i class="fa-solid fa-bullseye"></i> Current Character
+                    </button>
+                </div>
+            </div>
+            <div class="st-chatu8-field-col" style="margin-top: 10px;">
+                <label for="character_enable_bind_chat">Bind Chat Record ID (When multiple presets are bound to the same character card, further match by chat record ID)</label>
+                <div style="display: flex; gap: 10px;">
+                    <input type="text" id="character_enable_bind_chat" class="st-chatu8-text-input" placeholder="Enter the bound chat record ID (conet.chatId)" style="flex: 1;" />
+                    <button class="st-chatu8-btn" id="character_enable_bind_current_chat_btn" title="Get Current Chat Record ID">
+                        <i class="fa-solid fa-bullseye"></i> Current Chat   
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Character List Management -->
+        <div class="st-chatu8-settings-section">
+            <h3>Enable Character List</h3>
+            <div class="st-chatu8-field-col">
+                <label for="character_enable_list">Character List (One character name per line)</label>
+                <textarea id="character_enable_list" class="st-chatu8-textarea" rows="10" placeholder="Enter character names, one per line"></textarea>
+            </div>
+            
+            <div class="st-chatu8-field" style="margin-top: 10px;">
+                <button class="st-chatu8-btn" id="character_enable_check" style="width: 100%;">
+                    <i class="fa-solid fa-check-circle"></i> Check if Character Exists
+                </button>
+            </div>
+
+            <div class="st-chatu8-field" style="margin-top: 15px;">
+                <label for="character_enable_selector">Select from Character Settings</label>
+                <div style="display: flex; gap: 10px; align-items: center; min-width: 0; overflow: hidden; flex-wrap: wrap;">
+                    <select id="character_enable_selector" class="st-chatu8-select" style="flex: 1; min-width: 0; max-width: 300px;"></select>
+                    <button class="st-chatu8-icon-btn" id="character_enable_refresh" title="Refresh List">
+                        <i class="fa-solid fa-refresh"></i>
+                    </button>
+                    <button class="st-chatu8-btn" id="character_enable_add">
+                        <i class="fa-solid fa-plus"></i> Add
+                    </button>
+                </div>
+            </div>
+
+            <div id="character_enable_check_result" class="st-chatu8-field-col" style="margin-top: 15px; display: none;">
+                <label>Check Result</label>
+                <div id="character_enable_check_content" style="padding: 10px; background: var(--SmartThemeBlurTintColor); border-radius: 5px; max-height: 200px; overflow-y: auto;"></div>
+            </div>
+
+            <div class="st-chatu8-field-col" style="margin-top: 15px;">
+                <label for="character_enable_test_input">Trigger Word Test</label>
+                <textarea id="character_enable_test_input" class="st-chatu8-textarea" rows="4" placeholder="Enter any supported format, expand below to see examples"></textarea>
+                <details style="margin-top: 6px;">
+                    <summary style="cursor: pointer; color: var(--SmartThemeEmColor);">Supported Input Formats (Click to Expand)</summary>
+                    <ul style="margin: 6px 0 0 0; padding-left: 20px; font-size: 0.9em; line-height: 1.6;">
+                        <li><strong>Old Format Character Tags:</strong><code>$CharacterName-sfw-upperbody$</code>, <code>$CharacterName-nsfw-upperbody-sfw-lowerbody$</code></li>
+                        <li><strong>JSON Character Tags:</strong><code>$&#123;"name":"CharacterName","angle":"from front","upperBody":"sfw","lowerBody":"hidden"&#125;$</code></li>
+                        <li><strong>Multiple Characters (multiple $...$ in one tag):</strong><code>$Red-sfw-upperbody$, standing, $Blue-sfw-upperbody$, smiling</code></li>
+                        <li style="color: var(--SmartThemeEmColor);">For Debugging · Name Only Recognition: <code>CharacterName</code>, <code>CharacterName[current]</code> (actual replacement process does not recognize this bare name)</li>
+                    </ul>
+                    <div style="margin-top: 6px; font-size: 0.85em; color: var(--SmartThemeEmColor);">
+                        The test only performs "name matching": it extracts character names from the input and checks if they are enabled, without executing the full replacement process.<br>
+                        Formal parsing requires that <code>$...$</code> contains either "name + old format suffix" or a JSON object; <code>$CharacterName$</code> bare names will be retained as-is during actual replacement.<br>
+                        If there are multiple <code>$...$</code> segments in the input, they will be automatically recognized as multiple characters and displayed in a table format.
+                    </div>
+                </details>
+            </div>
+
+            <div class="st-chatu8-field" style="margin-top: 10px;">
+                <button class="st-chatu8-btn" id="character_enable_test" style="width: 100%;">
+                    <i class="fa-solid fa-flask"></i> Test Character Name Matching
+                </button>
+            </div>
+
+            <div id="character_enable_test_result" class="st-chatu8-field-col" style="margin-top: 15px; display: none;">
+                <label>Test Results</label>
+                <div id="character_enable_test_content" style="padding: 10px; background: var(--SmartThemeBlurTintColor); border-radius: 5px; max-height: 240px; overflow-y: auto;"></div>
+            </div>
+
+            <hr style="margin: 20px 0; border-color: var(--SmartThemeBorderColor);">
+
+            <div class="st-chatu8-field-col">
+                <label for="character_list_test_input">{{Character Enable List}} Trigger Test</label>
+                <textarea id="character_list_test_input" class="st-chatu8-textarea" rows="4" placeholder="Paste a trigger text (e.g., user request / context / world book trigger content) to see which characters in the enable list will be included"></textarea>
+                <details style="margin-top: 6px;">
+                    <summary style="cursor: pointer; color: var(--SmartThemeEmColor);">{{Character Enable List}} Trigger Rules & Difference from "Character Trigger" (click to expand)</summary>
+                    <ul style="margin: 6px 0 0 0; padding-left: 20px; font-size: 0.9em; line-height: 1.6;">
+                        <li><strong>Trigger Source:</strong> Only scans characters registered in the current "Character Enable Preset", <u>will not</u> use the general list, <u>will not</u> use the global preset fallback.</li>
+                        <li><strong>Matching Method:</strong> Substring matching for each enabled character's Chinese/English name.</li>
+                        <li><strong>Name Splitting:</strong> Names can be split with <code>|</code> to include multiple aliases; any match triggers the character.</li>
+                        <li><strong>Case / Whitespace:</strong> Ignored (both trigger text and names are stripped of whitespace and converted to lowercase before comparison).</li>
+                        <li><strong>Result Quantity:</strong> Multiple characters can be matched at once; all matched characters will be included in the <code>{{Character Enable List}}</code> text.</li>
+                    </ul>
+                    <div style="margin-top: 8px; font-size: 0.85em; color: var(--SmartThemeEmColor);">
+                        Difference from "Character Trigger (<code>$...$</code> Replacement)":<br>
+                        &nbsp;&nbsp;• <strong>List must be enabled:</strong> List trigger <u>must</u> be in the enable list; character trigger only determines priority, fallback matches all presets.<br>
+                        &nbsp;&nbsp;• <strong>Matching Algorithm:</strong> List trigger only performs substring matching; character trigger uses <code>normalizeName</code> + similarity scoring.<br>
+                        &nbsp;&nbsp;• <strong>Result Quantity:</strong> List trigger can match multiple characters; character trigger only takes the best match for each <code>$...$</code> segment.<br>
+                        &nbsp;&nbsp;• <strong>Input Format:</strong> List trigger accepts any natural text; character trigger requires the content inside <code>$...$</code> to be in the old format suffix or JSON object.
+                    </div>
+                </details>
+            </div>
+
+            <div class="st-chatu8-field" style="margin-top: 10px;">
+                <button class="st-chatu8-btn" id="character_list_test" style="width: 100%;">
+                    <i class="fa-solid fa-list-check"></i> Test {{Character Enable List}} Trigger
+                </button>
+            </div>
+
+            <div id="character_list_test_result" class="st-chatu8-field-col" style="margin-top: 15px; display: none;">
+                <label>Test Result</label>
+                <div id="character_list_test_content" style="padding: 10px; background: var(--SmartThemeBlurTintColor); border-radius: 5px; max-height: 320px; overflow-y: auto;"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Enable Outfit List Subpage -->
+    <div id="ch-sub-tab-outfit-enable" class="st-chatu8-sub-tab-content" style="display: none;">
+        <!-- Preset Management -->
+        <div class="st-chatu8-settings-section">
+            <h3>Outfit List Presets</h3>
+            <div class="st-chatu8-field">
+                <label for="outfit_enable_preset_id">Current Preset</label>
+                <div class="st-chatu8-profile-controls">
+                    <select id="outfit_enable_preset_id" class="st-chatu8-select"></select>
+                    <button class="st-chatu8-icon-btn" id="outfit_enable_new" title="New"><i class="fa-solid fa-plus"></i></button>
+                    <button class="st-chatu8-icon-btn" id="outfit_enable_update" title="Save"><i class="fa-solid fa-save"></i></button>
+                    <button class="st-chatu8-icon-btn" id="outfit_enable_save_as" title="Save As"><i class="fa-solid fa-file-export"></i></button>
+                    <button class="st-chatu8-icon-btn" id="outfit_enable_rename" title="Rename"><i class="fa-solid fa-pen"></i></button>
+                    <button class="st-chatu8-icon-btn" id="outfit_enable_export" title="Export"><i class="fa-solid fa-upload"></i></button>
+                    <button class="st-chatu8-icon-btn" id="outfit_enable_export_all" title="Export All"><i class="fa-solid fa-cloud-upload-alt"></i></button>
+                    <button class="st-chatu8-icon-btn" id="outfit_enable_import" title="Import"><i class="fa-solid fa-download"></i></button>
+                    <button class="st-chatu8-icon-btn danger" id="outfit_enable_delete" title="Delete"><i class="fa-solid fa-trash"></i></button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Outfit List Management -->
+        <div class="st-chatu8-settings-section">
+            <h3>Common Outfit List</h3>
+            <div class="st-chatu8-field-col">
+                <label for="outfit_enable_list">Outfit List (one outfit name per line)</label>
+                <textarea id="outfit_enable_list" class="st-chatu8-textarea" rows="10" placeholder="Enter outfit names, one per line"></textarea>
+            </div>
+            
+            <div class="st-chatu8-field" style="margin-top: 10px;">
+                <button class="st-chatu8-btn" id="outfit_enable_check" style="width: 100%;">
+                    <i class="fa-solid fa-check-circle"></i> Check if outfits exist
+                </button>
+            </div>
+
+            <div class="st-chatu8-field" style="margin-top: 15px;">
+                <label for="outfit_enable_selector">Select from outfit presets</label>
+                <div style="display: flex; gap: 10px; align-items: center; min-width: 0; overflow: hidden; flex-wrap: wrap;">
+                    <select id="outfit_enable_selector" class="st-chatu8-select" style="flex: 1; min-width: 0; max-width: 300px;"></select>
+                    <button class="st-chatu8-icon-btn" id="outfit_enable_refresh" title="Refresh list">
+                        <i class="fa-solid fa-refresh"></i>
+                    </button>
+                    <button class="st-chatu8-btn" id="outfit_enable_add">
+                        <i class="fa-solid fa-plus"></i> Add
+                    </button>
+                </div>
+            </div>
+
+            <div id="outfit_enable_check_result" class="st-chatu8-field-col" style="margin-top: 15px; display: none;">
+                <label>Check Results</label>
+                <div id="outfit_enable_check_content" style="padding: 10px; background: var(--SmartThemeBlurTintColor); border-radius: 5px; max-height: 200px; overflow-y: auto;"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Enable Common Character List Subpage -->
+    <div id="ch-sub-tab-character-common" class="st-chatu8-sub-tab-content" style="display: none;">
+        <!-- Preset Management -->
+        <div class="st-chatu8-settings-section">
+            <h3>Common Character List Presets</h3>
+            <div class="st-chatu8-field">
+                <label for="character_common_preset_id">Current Preset</label>
+                <div class="st-chatu8-profile-controls">
+                    <select id="character_common_preset_id" class="st-chatu8-select"></select>
+                    <button class="st-chatu8-icon-btn" id="character_common_new" title="New"><i class="fa-solid fa-plus"></i></button>
+                    <button class="st-chatu8-icon-btn" id="character_common_update" title="Save"><i class="fa-solid fa-save"></i></button>
+                    <button class="st-chatu8-icon-btn" id="character_common_save_as" title="Save As"><i class="fa-solid fa-file-export"></i></button>
+                    <button class="st-chatu8-icon-btn" id="character_common_rename" title="Rename"><i class="fa-solid fa-pen"></i></button>
+                    <button class="st-chatu8-icon-btn" id="character_common_export" title="Export"><i class="fa-solid fa-upload"></i></button>
+                    <button class="st-chatu8-icon-btn" id="character_common_export_all" title="Export All"><i class="fa-solid fa-cloud-upload-alt"></i></button>
+                    <button class="st-chatu8-icon-btn" id="character_common_import" title="Import"><i class="fa-solid fa-download"></i></button>
+                    <button class="st-chatu8-icon-btn danger" id="character_common_delete" title="Delete"><i class="fa-solid fa-trash"></i></button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Character List Management -->
+        <div class="st-chatu8-settings-section">
+            <h3>Common Character List</h3>
+            <div class="st-chatu8-field-col">
+                <label for="character_common_list">Character List (one character name per line)</label>
+                <textarea id="character_common_list" class="st-chatu8-textarea" rows="10" placeholder="Enter character names, one per line"></textarea>
+            </div>
+            
+            <div class="st-chatu8-field" style="margin-top: 10px;">
+                <button class="st-chatu8-btn" id="character_common_check" style="width: 100%;">
+                    <i class="fa-solid fa-check-circle"></i> Check if characters exist
+                </button>
+            </div>
+
+            <div class="st-chatu8-field" style="margin-top: 15px;">
+                <label for="character_common_selector">Select from character settings</label>
+                <div style="display: flex; gap: 10px; align-items: center; min-width: 0; overflow: hidden; flex-wrap: wrap;">
+                    <select id="character_common_selector" class="st-chatu8-select" style="flex: 1; min-width: 0; max-width: 300px;"></select>
+                    <button class="st-chatu8-icon-btn" id="character_common_refresh" title="Refresh List">
+                        <i class="fa-solid fa-refresh"></i>
+                    </button>
+                    <button class="st-chatu8-btn" id="character_common_add">
+                        <i class="fa-solid fa-plus"></i> Add
+                    </button>
+                </div>
+            </div>
+
+            <div id="character_common_check_result" class="st-chatu8-field-col" style="margin-top: 15px; display: none;">
+                <label>Check Result</label>
+                <div id="character_common_check_content" style="padding: 10px; background: var(--SmartThemeBlurTintColor); border-radius: 5px; max-height: 200px; overflow-y: auto;"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Banana Character Management Subpage -->
+    <div id="ch-sub-tab-banana-character" class="st-chatu8-sub-tab-content" style="display: none;">
+        <!-- Preset Management -->
+        <div class="st-chatu8-settings-section">
+            <h3>Banana Character Presets</h3>
+            <div class="st-chatu8-field">
+                <label for="banana_char_preset_id">Current Preset</label>
+                <div class="st-chatu8-profile-controls">
+                    <select id="banana_char_preset_id" class="st-chatu8-select"></select>
+                    <button class="st-chatu8-icon-btn" id="banana_char_new" title="New"><i class="fa-solid fa-plus"></i></button>
+                    <button class="st-chatu8-icon-btn" id="banana_char_update" title="Save"><i class="fa-solid fa-save"></i></button>
+                    <button class="st-chatu8-icon-btn" id="banana_char_save_as" title="Save As"><i class="fa-solid fa-file-export"></i></button>
+                    <button class="st-chatu8-icon-btn" id="banana_char_rename" title="Rename"><i class="fa-solid fa-pen"></i></button>
+                    <button class="st-chatu8-icon-btn danger" id="banana_char_delete" title="Delete"><i class="fa-solid fa-trash"></i></button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Parameters Section -->
+        <div class="st-chatu8-settings-section">
+            <h3>Detailed Parameters</h3>
+            <div class="st-chatu8-field-col">
+                <label for="banana_char_triggers">Triggers (use "|" to separate)</label>
+                <textarea id="banana_char_triggers" class="st-chatu8-textarea" rows="2" placeholder="Trigger1|Trigger2"></textarea>
+            </div>
+
+            <div class="st-chatu8-banana-conversation-group">
+                <h4>Conversation Content</h4>
+                <div class="st-chatu8-banana-conversation-turn">
+                    <div class="st-chatu8-banana-turn-user">
+                        <h5>User</h5>
+                        <textarea id="banana_char_user_text" class="st-chatu8-textarea" rows="3" placeholder="User text..."></textarea>
+                        <div class="st-chatu8-image-preview-container small" id="banana_char_user_image_container">
+                            <img id="banana_char_user_image" src="" style="display:none;">
+                            <div class="st-chatu8-image-placeholder"><i class="fa-solid fa-image"></i></div>
+                            <button class="st-chatu8-icon-btn danger top-right" id="banana_char_user_image_remove" style="display:none;"><i class="fa-solid fa-xmark"></i></button>
+                            <input type="file" id="banana_char_user_image_input" accept="image/*" style="display:none;">
+                        </div>
+                    </div>
+                    <div class="st-chatu8-banana-turn-model">
+                        <h5>Model</h5>
+                        <textarea id="banana_char_model_text" class="st-chatu8-textarea" rows="3" placeholder="Model text..."></textarea>
+                        <div class="st-chatu8-image-preview-container small" id="banana_char_model_image_container">
+                            <img id="banana_char_model_image" src="" style="display:none;">
+                            <div class="st-chatu8-image-placeholder"><i class="fa-solid fa-image"></i></div>
+                            <button class="st-chatu8-icon-btn danger top-right" id="banana_char_model_image_remove" style="display:none;"><i class="fa-solid fa-xmark"></i></button>
+                            <input type="file" id="banana_char_model_image_input" accept="image/*" style="display:none;">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
